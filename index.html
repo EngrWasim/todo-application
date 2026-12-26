@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Daily Tasks</title>
+</head>
+
+<body>
+
+    <!-- Application Header -->
+    <header>
+        <h1>My Daily Tasks</h1>
+    </header>
+
+    <!-- Main Application Content -->
+    <main>
+
+        <!-- Add Task Section -->
+        <section>
+            <h2>Add a New Task</h2>
+
+            <form>
+
+                <div>
+                    <label for="task-title">Task Title</label>
+                    <input
+                        type="text"
+                        id="task-title"
+                        name="task-title"
+                        placeholder="Enter task title"
+                    >
+                </div>
+
+                <div>
+                    <label for="due-date">Due Date</label>
+                    <input
+                        type="date"
+                        id="due-date"
+                        name="due-date"
+                    >
+                </div>
+
+                <div>
+                    <label for="priority">Priority</label>
+
+                    <select id="priority" name="priority">
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+
+                <button type="button">Add Task</button>
+
+            </form>
+        </section>
+
+        <!-- Task Filters Section -->
+        <section>
+            <h2>Filter Tasks</h2>
+
+            <button type="button">All</button>
+
+            <button type="button">Active</button>
+
+            <button type="button">Completed</button>
+        </section>
+
+
+        <!-- Task List Section -->
+
+        <section>
+            <h2>Task List</h2>
+
+            <ul>
+
+                <!-- Task 1 -->
+                <li>
+                    <input type="checkbox" id="task1">
+                    <label for="task1">CPV BRS</label>
+                    <span>High</span>
+                    <span>Due: 27 Dec 2026</span>
+                    <button type="button">Edit</button>
+                    <button type="button">Delete</button>
+                </li>
+
+                <!-- Task 2 -->
+                <li>
+                    <input type="checkbox" id="task2">
+                    <label for="task2">CPV Architecture Design</label>
+                    <span>Medium</span>
+                    <span>Due: 28 Dec 2026</span>
+                    <button type="button">Edit</button>
+                    <button type="button">Delete</button>
+                </li>
+
+                <!-- Task 3: Completed -->
+                <li>
+                    <input type="checkbox" id="task3" checked>
+                    <label for="task3">CPV Coding</label>
+                    <span>Low</span>
+                    <span>Due: 25 Dec 2026</span>
+                    <button type="button">Edit</button>
+                    <button type="button">Delete</button>
+                </li>
+
+                <!-- Task 4 -->
+                <li>
+                    <input type="checkbox" id="task4">
+                    <label for="task4">CPV Testing</label>
+                    <span>High</span>
+                    <span>Due: 29 Dec 2026</span>
+                    <button type="button">Edit</button>
+                    <button type="button">Delete</button>
+                </li>
+
+                <!-- Task 5 -->
+                <li>
+                    <input type="checkbox" id="task5">
+                    <label for="task5">CPV Documentation</label>
+                    <span>Medium</span>
+                    <span>Due: 30 Dec 2026</span>
+                    <button type="button">Edit</button>
+                    <button type="button">Delete</button>
+                </li>
+
+            </ul>
+        </section>
+
+
+    </main>
+
+    <!-- Application Footer -->
+    <footer>
+        <p>My Daily Tasks &copy; 2026</p>
+    </footer>
+
+</body>
+</html>
