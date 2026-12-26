@@ -7,136 +7,370 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>My Daily Tasks</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
 
-<body>
+<body class="bg-slate-50 text-slate-800 min-h-screen">
 
     <!-- Application Header -->
-    <header>
-        <h1>My Daily Tasks</h1>
+    <header class="bg-white border-b border-slate-200">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+            <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 sm:text-center">
+                My Daily Tasks
+            </h1>
+
+        </div>
     </header>
 
+
     <!-- Main Application Content -->
-    <main>
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
+
 
         <!-- Add Task Section -->
-        <section>
-            <h2>Add a New Task</h2>
+        <section class="bg-white p-5 sm:p-6 rounded-xl shadow-sm border border-slate-200">
 
-            <form>
+            <h2 class="text-xl font-semibold text-slate-900 mb-5">
+                Add a New Task
+            </h2>
 
+            <form class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+                <!-- Task Title -->
                 <div>
-                    <label for="task-title">Task Title</label>
+                    <label for="task-title"
+                        class="block text-sm font-medium text-slate-700 mb-2">
+                        Task Title
+                    </label>
+
                     <input
                         type="text"
                         id="task-title"
                         name="task-title"
-                        placeholder="Enter task title"
+                        placeholder="Enter your task"
+                        class="w-full border border-slate-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500"
                     >
                 </div>
 
+
+                <!-- Due Date -->
                 <div>
-                    <label for="due-date">Due Date</label>
+                    <label for="due-date"
+                        class="block text-sm font-medium text-slate-700 mb-2">
+                        Due Date
+                    </label>
+
                     <input
                         type="date"
                         id="due-date"
                         name="due-date"
+                        class="w-full border border-slate-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500"
                     >
                 </div>
 
-                <div>
-                    <label for="priority">Priority</label>
 
-                    <select id="priority" name="priority">
+                <!-- Priority -->
+                <div>
+                    <label for="priority"
+                        class="block text-sm font-medium text-slate-700 mb-2">
+                        Priority
+                    </label>
+
+                    <select
+                        id="priority"
+                        name="priority"
+                        class="w-full border border-slate-300 rounded-lg px-4 py-3 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+
                         <option value="low">Low</option>
                         <option value="medium">Medium</option>
                         <option value="high">High</option>
+
                     </select>
                 </div>
 
-                <button type="button">Add Task</button>
+
+                <!-- Add Task Button -->
+                <div class="flex items-end">
+
+                    <button
+                        type="button"
+                        class="w-full bg-indigo-600 text-white font-semibold py-3 rounded-lg hover:bg-indigo-700 transition">
+
+                        + Add Task
+
+                    </button>
+
+                </div>
 
             </form>
+
         </section>
+
 
         <!-- Task Filters Section -->
         <section>
-            <h2>Filter Tasks</h2>
 
-            <button type="button">All</button>
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-5">
 
-            <button type="button">Active</button>
+                <h2 class="text-xl font-semibold text-slate-900">
+                    My Tasks
+                </h2>
 
-            <button type="button">Completed</button>
+                <nav aria-label="Task filters"
+                    class="flex flex-wrap gap-2">
+
+                    <button
+                        type="button"
+                        class="px-4 py-2 rounded-lg bg-indigo-600 text-white font-medium">
+                        All
+                    </button>
+
+                    <button
+                        type="button"
+                        class="px-4 py-2 rounded-lg bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 transition">
+                        Active
+                    </button>
+
+                    <button
+                        type="button"
+                        class="px-4 py-2 rounded-lg bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 transition">
+                        Completed
+                    </button>
+
+                </nav>
+
+            </div>
+
         </section>
 
 
         <!-- Task List Section -->
-
         <section>
-            <h2>Task List</h2>
 
-            <ul>
+            <h2 class="text-xl font-semibold text-slate-900 mb-5">
+                Task List
+            </h2>
 
-                <!-- Task 1 -->
-                <li>
-                    <input type="checkbox" id="task1">
-                    <label for="task1">CPV BRS</label>
-                    <span>High</span>
-                    <span>Due: 27 Dec 2026</span>
-                    <button type="button">Edit</button>
-                    <button type="button">Delete</button>
+            <ul class="space-y-3">
+
+
+                <!-- Task 1: Completed High Priority -->
+                <li class="bg-white p-4 sm:p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+
+                    <div class="flex items-center gap-3">
+
+                        <input type="checkbox" id="task1" checked
+                            class="w-5 h-5 accent-indigo-600">
+
+                        <label for="task1" class="font-medium text-slate-400 line-through">
+                            CPV BRS
+                        </label>
+
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3">
+
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-700">
+                            High
+                        </span>
+
+                        <span class="text-sm text-slate-500">
+                            27 Dec 2026
+                        </span>
+
+                        <button type="button"
+                            class="text-indigo-600 hover:text-indigo-800 font-medium">
+                            Edit
+                        </button>
+
+                        <button type="button"
+                            class="text-red-600 hover:text-red-800 font-medium">
+                            Delete
+                        </button>
+
+                    </div>
+
                 </li>
 
-                <!-- Task 2 -->
-                <li>
-                    <input type="checkbox" id="task2">
-                    <label for="task2">CPV Architecture Design</label>
-                    <span>Medium</span>
-                    <span>Due: 28 Dec 2026</span>
-                    <button type="button">Edit</button>
-                    <button type="button">Delete</button>
+
+                <!-- Task 2: Medium Priority -->
+                <li class="bg-white p-4 sm:p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+
+                    <div class="flex items-center gap-3">
+
+                        <input type="checkbox" id="task2"
+                            class="w-5 h-5 accent-indigo-600">
+
+                        <label for="task2" class="font-medium text-slate-800">
+                            CPV Architecture Design
+                        </label>
+
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3">
+
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-700">
+                            Medium
+                        </span>
+
+                        <span class="text-sm text-slate-500">
+                            28 Dec 2026
+                        </span>
+
+                        <button type="button"
+                            class="text-indigo-600 hover:text-indigo-800 font-medium">
+                            Edit
+                        </button>
+
+                        <button type="button"
+                            class="text-red-600 hover:text-red-800 font-medium">
+                            Delete
+                        </button>
+
+                    </div>
+
                 </li>
 
-                <!-- Task 3: Completed -->
-                <li>
-                    <input type="checkbox" id="task3" checked>
-                    <label for="task3">CPV Coding</label>
-                    <span>Low</span>
-                    <span>Due: 25 Dec 2026</span>
-                    <button type="button">Edit</button>
-                    <button type="button">Delete</button>
+
+                <!-- Task 3: Low Priority -->
+                <li class="bg-white p-4 sm:p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+
+                    <div class="flex items-center gap-3">
+
+                        <input type="checkbox" id="task3"
+                            class="w-5 h-5 accent-indigo-600">
+
+                        <label for="task3"
+                            class="font-medium text-slate-800">
+                            CPV Coding
+                        </label>
+
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3">
+
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700">
+                            Low
+                        </span>
+
+                        <span class="text-sm text-slate-500">
+                            25 Dec 2026
+                        </span>
+
+                        <button type="button"
+                            class="text-indigo-600 hover:text-indigo-800 font-medium">
+                            Edit
+                        </button>
+
+                        <button type="button"
+                            class="text-red-600 hover:text-red-800 font-medium">
+                            Delete
+                        </button>
+
+                    </div>
+
                 </li>
 
-                <!-- Task 4 -->
-                <li>
-                    <input type="checkbox" id="task4">
-                    <label for="task4">CPV Testing</label>
-                    <span>High</span>
-                    <span>Due: 29 Dec 2026</span>
-                    <button type="button">Edit</button>
-                    <button type="button">Delete</button>
+
+                <!-- Task 4: High Priority -->
+                <li class="bg-white p-4 sm:p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+
+                    <div class="flex items-center gap-3">
+
+                        <input type="checkbox" id="task4"
+                            class="w-5 h-5 accent-indigo-600">
+
+                        <label for="task4" class="font-medium text-slate-800">
+                            CPV Testing
+                        </label>
+
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3">
+
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-700">
+                            High
+                        </span>
+
+                        <span class="text-sm text-slate-500">
+                            29 Dec 2026
+                        </span>
+
+                        <button type="button"
+                            class="text-indigo-600 hover:text-indigo-800 font-medium">
+                            Edit
+                        </button>
+
+                        <button type="button"
+                            class="text-red-600 hover:text-red-800 font-medium">
+                            Delete
+                        </button>
+
+                    </div>
+
                 </li>
 
-                <!-- Task 5 -->
-                <li>
-                    <input type="checkbox" id="task5">
-                    <label for="task5">CPV Documentation</label>
-                    <span>Medium</span>
-                    <span>Due: 30 Dec 2026</span>
-                    <button type="button">Edit</button>
-                    <button type="button">Delete</button>
+
+                <!-- Task 5: Medium Priority -->
+                <li class="bg-white p-4 sm:p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+
+                    <div class="flex items-center gap-3">
+
+                        <input type="checkbox" id="task5"
+                            class="w-5 h-5 accent-indigo-600">
+
+                        <label for="task5" class="font-medium text-slate-800">
+                            CPV QA
+                        </label>
+
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3">
+
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-700">
+                            Medium
+                        </span>
+
+                        <span class="text-sm text-slate-500">
+                            30 Dec 2026
+                        </span>
+
+                        <button type="button"
+                            class="text-indigo-600 hover:text-indigo-800 font-medium">
+                            Edit
+                        </button>
+
+                        <button type="button"
+                            class="text-red-600 hover:text-red-800 font-medium">
+                            Delete
+                        </button>
+
+                    </div>
+
                 </li>
+
 
             </ul>
-        </section>
 
+        </section>
 
     </main>
 
+
     <!-- Application Footer -->
-    <footer>
-        <p>My Daily Tasks &copy; 2026</p>
+    <footer class="border-t border-slate-200 bg-white mt-10">
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 text-center">
+
+            <p class="text-sm text-slate-500">
+                My Daily Tasks &copy; 2026. All rights reserved.
+            </p>
+
+        </div>
+
     </footer>
 
 </body>
